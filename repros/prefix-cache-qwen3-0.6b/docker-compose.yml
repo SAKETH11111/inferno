@@ -1,0 +1,45 @@
+services:
+  vllm-pc:
+    image: vllm/vllm-openai@sha256:9eff9734a30b6713a8566217d36f8277630fd2d31cec7f0a0292835901a23aa4
+    command:
+      - --model
+      - Qwen/Qwen3-0.6B
+      - --generation-config
+      - vllm
+      - --seed
+      - "42"
+      - --dtype
+      - auto
+      - --max-model-len
+      - "4096"
+      - --gpu-memory-utilization
+      - "0.22"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    ipc: host
+    gpus: all
+
+  vllm-nopc:
+    image: vllm/vllm-openai@sha256:9eff9734a30b6713a8566217d36f8277630fd2d31cec7f0a0292835901a23aa4
+    command:
+      - --model
+      - Qwen/Qwen3-0.6B
+      - --generation-config
+      - vllm
+      - --seed
+      - "42"
+      - --dtype
+      - auto
+      - --max-model-len
+      - "4096"
+      - --gpu-memory-utilization
+      - "0.22"
+      - --no-enable-prefix-caching
+    ports:
+      - "8001:8000"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    ipc: host
+    gpus: all

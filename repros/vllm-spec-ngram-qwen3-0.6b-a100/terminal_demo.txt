@@ -1,0 +1,16 @@
+$ python3 repro.py --repetitions 20
+rep=01 match=False
+...
+rep=20 match=False
+mismatches=20/20
+MISMATCH REPRODUCED: ngram speculative output differs from baseline
+
+$ python -m inferno spec-trace --bundle .
+wrote spec trace spec_step_trace.json
+pairs=20 mismatches=20
+first_byte_divergence_values=[27]
+first_token_divergence_values=[9]
+representative_token_divergence=baseline ' provided' -> ngram ' has'
+scheduled_spec_decode_tokens_question=yes
+requests_checked=20
+requests_empty_through_divergence=20

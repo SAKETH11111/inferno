@@ -1,0 +1,8 @@
+$ python3 repro.py --pc-base-url http://127.0.0.1:8000/v1 --nopc-base-url http://127.0.0.1:8001/v1
+prompt length: 143
+prompt sha256: daea92ac965f2a0852fc8e9e2b493377547f0abff79089c6cab19639b166a39b
+no prefix cache: '7577'
+prefix cache first: '7577'
+prefix cache warmed: '5777'
+BUG REPRODUCED: warmed prefix-cache output differs from no-prefix-cache output
+exit_code=1

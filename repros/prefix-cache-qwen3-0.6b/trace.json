@@ -1,0 +1,39 @@
+{
+  "schema_version": "inferno.prefix_cache_repro.v1",
+  "run_id": "763c8ab1-1cb2-49bc-8fa5-984d5586ace8",
+  "created_at": "2026-05-04T22:20:00.400902+00:00",
+  "engine": {
+    "name": "vllm",
+    "version": "0.20.1",
+    "docker_image_digest": "vllm/vllm-openai@sha256:9eff9734a30b6713a8566217d36f8277630fd2d31cec7f0a0292835901a23aa4"
+  },
+  "model": "Qwen/Qwen3-0.6B",
+  "hardware": {
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "driver_version": "580.105.08",
+    "cuda_version": "13.0"
+  },
+  "oracle": {
+    "name": "prefix_cache_warm_vs_no_prefix_cache",
+    "invariant": "exact text equality under deterministic greedy generation"
+  },
+  "request": {
+    "prompt": "yrorzlxc5y95qzsenzk5urh52zb7cq0bd1o7yq7oae5sa3gyc7vwfvj3a7bdkfim0jrol6tyqzora0byu1kyhtm98hul87vzym66l0a3u8nwl2v9afbe78r8320gtp8ggxfds2v1jkp9z8t",
+    "prompt_sha256": "daea92ac965f2a0852fc8e9e2b493377547f0abff79089c6cab19639b166a39b",
+    "prompt_length": 143,
+    "max_tokens": 4,
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42
+  },
+  "observed": {
+    "no_prefix_cache": "7577",
+    "prefix_cache_cold": "7577",
+    "prefix_cache_warmed": "5777"
+  },
+  "result": {
+    "status": "fail",
+    "explanation": "The warmed prefix-cache request returned different text from the no-prefix-cache baseline."
+  },
+  "scope": "Pinned-stack repro; not a claim about all GPUs, models, or prefix-cache configurations."
+}
